@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Tracking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .tracking-container {
+            width: 320px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            margin: 0 0 5px 0;
+        }
+
+        .items {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 15px 0;
+        }
+
+        .status {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .completed {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="tracking-container">
+    
+    <h3>Order #1234</h3>
+    <div class="items">Tomato, Onion</div>
+
+    <hr>
+
+    <div class="status completed">✔ Order Placed</div>
+    <div class="status completed">✔ Accepted by Farmer</div>
+    <div class="status pending" id="deliveryStatus">⏳ Out for Delivery</div>
+
+    <hr>
+
+    <button onclick="contactFarmer()">Contact Farmer</button>
+
+</div>
+
+<script>
+    function contactFarmer() {
+        alert("Calling Farmer...\nPhone: 9876543210");
+    }
+
+    // Simulate delivery completion after 5 seconds
+    setTimeout(function() {
+        let status = document.getElementById("deliveryStatus");
+        status.innerHTML = "✔ Delivered Successfully";
+        status.classList.remove("pending");
+        status.classList.add("completed");
+    }, 5000);
+</script>
+
+</body>
+</html>

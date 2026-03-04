@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farmer Card → Profile</title>
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+/* COMMON */
+.box {
+    background: #fff;
+    width: 320px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+button {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* CARD */
+.card h3 {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.card p {
+    margin: 6px 0;
+    color: #555;
+}
+
+.view-btn {
+    background: #1976d2;
+    color: white;
+    width: 100%;
+}
+
+/* PROFILE */
+.profile h2 {
+    margin: 0;
+}
+
+.divider {
+    border-top: 1px solid #ddd;
+    margin: 10px 0;
+}
+
+.product {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+}
+
+.add-btn {
+    background: #2e7d32;
+    color: white;
+    padding: 2px 8px;
+}
+
+.chat-btn {
+    background: #ff9800;
+    color: white;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FARMER CARD INPUT -->
+<div class="box">
+    <h3>Enter Farmer Details</h3>
+    <input id="name" placeholder="Farmer Name">
+    <input id="rating" placeholder="Rating (4.7)">
+    <input id="reviews" placeholder="Reviews (120)">
+    <input id="location" placeholder="Location">
+    <input id="products" placeholder="Products (Tomato:30, Onion:25)">
+    <button onclick="createCard()">Create Farmer Card</button><br><br>
+</div>
+
+<!-- FARMER CARD -->
+<div id="cardContainer"></div>
+
+<!-- FARMER PROFILE -->
+<div id="profileContainer"></div>
+
+<script>
+let farmerData = {};
+
+function createCard(){
+    farmerData = {
+        name: document.getElementById("name").value,
+        rating: rating.value,
+        reviews: reviews.value,
+        location: location.value,
+        products: products.value
+    };
+
+    cardContainer.innerHTML = `
+        <div class="box card">
+            <h3>${farmerData.name} <span>⭐ ${farmerData.rating}</span></h3>
+            <p><strong>Location:</strong> 📍${farmerData.location}</p>
+            <p><strong>Products:</strong> ${farmerData.products}</p>
+            <button class="view-btn" onclick="openProfile()">View Farm</button>
+        </div>
+    `;
+}
+
+function openProfile() {
+    let productList = "";
+    const items = farmerData.products.split(",");
+
+    items.forEach(item => {
+        const [name, price] = item.split(":");
+        productList +=  `
+            <div class="product">
+                <span>${name.trim()} ₹${price}/kg</span>
+                <button class="add-btn">+</button>
+            </div>
+        `;
+    });
+
+    profileContainer.innerHTML =` 
+        <div class="box profile">
+            <h2>${farmerData.name}</h2>
+            <p>⭐ ${farmerData.rating} (${farmerData.reviews} reviews)</p>
+            <p>📍 ${farmerData.location}</p>
+
+            <div class="divider"></div>
+
+            <strong>Available Products</strong>
+            ${productList}
+
+            <div class="divider"></div>
+
+            <button class="chat-btn">Chat Farmer</button>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

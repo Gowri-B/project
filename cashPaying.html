@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout Screen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .checkout-container {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 15px 0;
+        }
+
+        .payment-options label {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    
+    <div class="section">
+        <h3>Delivery Address</h3>
+        <button onclick="selectLocation()">Select Location</button>
+        <p id="address"></p>
+    </div>
+
+    <hr>
+
+    <div class="section">
+        <h3>Payment Method</h3>
+        <div class="payment-options">
+            <label><input type="radio" name="payment" value="UPI"> UPI</label>
+            <label><input type="radio" name="payment" value="Card"> Card</label>
+            <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+        </div>
+    </div>
+
+    <hr>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+    function selectLocation() {
+        let location = prompt("Enter your delivery address:");
+        if (location) {
+            document.getElementById("address").innerText = "Address: " + location;
+        }
+    }
+
+    function placeOrder() {
+        let payment = document.querySelector('input[name="payment"]:checked');
+
+        if (!document.getElementById("address").innerText) {
+            alert("Please select delivery address.");
+            return;
+        }
+
+        if (!payment) {
+            alert("Please select payment method.");
+            return;
+        }
+
+        alert("Order placed successfully!\nPayment Method: " + payment.value);
+    }
+</script>
+
+</body>
+</html>

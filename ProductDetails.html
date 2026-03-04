@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Details (User Input)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        width: 350px;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        padding: 16px;
+        margin-top: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .image-box {
+        height: 140px;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        margin-bottom: 12px;
+    }
+
+    .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .qty-controls button {
+        width: 32px;
+        height: 32px;
+        background: #198754;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+    }
+
+    .add-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: #ff9800;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- USER INPUT FORM -->
+    <div class="card">
+        <h3>Enter Product Details</h3>
+
+        <input type="text" id="nameInput" placeholder="Product Name (e.g. Tomato)">
+        <input type="number" id="priceInput" placeholder="Price per kg">
+        <input type="number" id="stockInput" placeholder="Available Quantity (kg)">
+        <input type="text" id="harvestInput" placeholder="Harvested (e.g. Today)">
+
+        <button onclick="loadProduct()" style="margin-top:10px;width:100%;padding:8px;background:#0d6efd;color:#fff;border:none;border-radius:6px;">
+            Load Product
+        </button>
+    </div>
+
+    <!-- PRODUCT DETAILS CARD -->
+    <div class="card" id="productCard" style="display:none;">
+        <h2 id="productName">🥕</h2>
+
+        <div class="image-box">[ Product Image ]</div>
+
+        <p><strong>Price:</strong> ₹<span id="productPrice"></span>/kg</p>
+        <p><strong>Harvested:</strong> <span id="productHarvest"></span></p>
+        <p><strong>Available:</strong> <span id="productStock"></span> kg</p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+            <strong>Quantity</strong>
+            <div class="qty-controls">
+                <button onclick="decreaseQty()">−</button>
+                <span id="qty">1</span>
+                <button onclick="increaseQty()">+</button>
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+
+</div>
+
+<script>
+    let quantity = 1;
+    let maxStock = 0;
+
+    function loadProduct() {
+        const name = document.getElementById("nameInput").value;
+        const price = document.getElementById("priceInput").value;
+        const stock = document.getElementById("stockInput").value;
+        const harvest = document.getElementById("harvestInput").value;
+
+        if (!name || !price || !stock || !harvest) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        document.getElementById("productName").innerText = "🥕 " + name;
+        document.getElementById("productPrice").innerText = price;
+        document.getElementById("productStock").innerText = stock;
+        document.getElementById("productHarvest").innerText = harvest;
+
+        maxStock = parseInt(stock);
+        quantity = 1;
+        document.getElementById("qty").innerText = quantity;
+
+        document.getElementById("productCard").style.display = "block";
+    }
+
+    function increaseQty() {
+        if (quantity < maxStock) {
+            quantity++;
+            document.getElementById("qty").innerText = quantity;
+        }
+    }
+
+    function decreaseQty() {
+        if (quantity > 1) {
+            quantity--;
+            document.getElementById("qty").innerText = quantity;
+        }
+    }
+
+    function addToCart() {
+        alert("Added " + quantity + " kg to cart 🛒");
+    }
+</script>
+
+</body>
+</html>

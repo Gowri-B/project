@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page for Buyer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        /* Section */
+        .section {
+            padding: 15px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .category {
+            padding: 8px 14px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Farmer Card */
+        .farmer-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .farmer-name {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .farmer-info {
+            font-size: 13px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            background: #ffffff;
+        }
+
+        .nav-item {
+            padding: 12px 0;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Search -->
+    <div class="search-bar">
+        <input type="text" placeholder="🔍 Search farmers/products">
+    </div>
+
+    <!-- Categories -->
+    <div class="section">
+        <div class="section-title">Categories</div>
+        <div class="categories">
+            <div class="category">Veg</div>
+            <div class="category">Fruit</div>
+            <div class="category">Grain</div>
+            <div class="category">Dairy</div>
+        </div>
+    </div>
+
+    <!-- Nearby Farmers -->
+    <div class="section">
+        <div class="section-title">Nearby Farmers</div>
+
+        <div class="farmer-card">
+            <div class="farmer-name"><!-- Example given-->Ramesh Kumar ⭐ 4.6</div>
+            <div class="farmer-info">📍 2 km away</div>
+        </div>
+
+        <div class="farmer-card">
+            <div class="farmer-name"><!-- Example given-->Sita Farms ⭐ 4.4</div>
+            <div class="farmer-info">📍 3.5 km away</div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active">Home</div>
+        <div class="nav-item">Orders</div>
+        <div class="nav-item">Profile</div>
+    </div>
+
+</div>
+
+</body>
+</html>
