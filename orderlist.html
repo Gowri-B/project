@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 320px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 15px 0;
+        }
+
+        .order-box {
+            margin-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: bold;
+        }
+
+        .buttons {
+            margin-top: 8px;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .accept {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .reject {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .status {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .accepted {
+            color: green;
+        }
+
+        .rejected {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button onclick="window.location.href='FramerDashboard.html'">⬅ Back</button>
+    <h3>Orders</h3>
+
+    <hr>
+
+    <div class="order-box">
+        <div class="order-id">Order #1234</div>
+        <div>Tomato 2kg</div>
+
+        <div class="buttons">
+            <button class="accept" onclick="acceptOrder()">Accept</button>
+            <button class="reject" onclick="rejectOrder()">Reject</button>
+        </div>
+
+        <div id="statusMessage" class="status"></div>
+    </div>
+</div>
+
+<script>
+    function acceptOrder() {
+        let status = document.getElementById("statusMessage");
+        status.innerHTML = "Order Accepted ✔";
+        status.className = "status accepted";
+    }
+
+    function rejectOrder() {
+        let status = document.getElementById("statusMessage");
+        status.innerHTML = "Order Rejected ✖";
+        status.className = "status rejected";
+    }
+</script>
+
+</body>
+</html>

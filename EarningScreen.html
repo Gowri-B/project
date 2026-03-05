@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Earnings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 320px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 15px 0;
+        }
+
+        .info {
+            font-size: 15px;
+            margin: 8px 0;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .bank-status {
+            font-weight: bold;
+            color: green;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>💰 Earnings</h3>
+
+    <hr>
+
+    <div class="info">Today: <span class="amount">₹<span id="today">1200</span></span></div>
+    <div class="info">This Week: <span class="amount">₹<span id="week">5800</span></span></div>
+
+    <hr>
+
+    <div class="info">Bank Account: <span id="bankStatus" class="bank-status">Linked ✔</span></div>
+
+    <button onclick="updateEarnings()">Refresh Earnings</button>
+</div>
+
+<script>
+    function updateEarnings() {
+        // Example: Random earnings update simulation
+        let today = Math.floor(Math.random() * 2000) + 500;
+        let week = today * 5;
+
+        document.getElementById("today").innerText = today;
+        document.getElementById("week").innerText = week;
+
+        alert("Earnings Updated Successfully!");
+    }
+</script>
+
+</body>
+</html>

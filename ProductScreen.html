@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 340px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 12px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="file"] {
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button onclick="window.location.href='FramerDashboard.html'">⬅ Back</button>
+    <h3>Add New Product</h3>
+
+    <label>Product Name</label>
+    <input type="text" id="productName">
+
+    <label>Category</label>
+    <select id="category">
+        <option value="Veg">Veg</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Grains">Grains</option>
+    </select>
+
+    <label>Price / kg</label>
+    <input type="number" id="price">
+
+    <label>Quantity Available</label>
+    <input type="number" id="quantity">
+
+    <label>Upload Photo</label>
+    <input type="file" id="photo">
+
+    <button class="save-btn" onclick="saveProduct()">Save</button>
+
+    <p id="message" class="message"></p>
+</div>
+
+<script>
+    function saveProduct() {
+        let name = document.getElementById("productName").value;
+        let category = document.getElementById("category").value;
+        let price = document.getElementById("price").value;
+        let quantity = document.getElementById("quantity").value;
+
+        let message = document.getElementById("message");
+
+        if (name === "" || price === "" || quantity === "") {
+            message.innerHTML = "Please fill all required fields.";
+            message.className = "message error";
+            return;
+        }
+
+        message.innerHTML = "Product added successfully!";
+        message.className = "message success";
+
+        // Clear fields after saving
+        document.getElementById("productName").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("quantity").value = "";
+        document.getElementById("photo").value = "";
+    }
+</script>
+
+</body>
+</html>
